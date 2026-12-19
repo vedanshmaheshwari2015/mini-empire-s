@@ -3,108 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17251e">
-  <title>Little Kingdoms</title>
+  <meta name="theme-color" content="#101114">
+  <title>Mini Empires — Kingdoms</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="game-shell">
+  <main id="lobby" class="lobby-screen">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Little Kingdoms home">
-        <span class="brand-mark">♜</span>
-        <span>Little Kingdoms<small>A tiny kingdom-building game</small></span>
-      </a>
-      <div class="resources" aria-label="Kingdom resources">
-        <div class="resource"><span class="resource-icon wood-icon">♣</span><span><small>WOOD</small><b id="wood">120</b></span></div>
-        <div class="resource"><span class="resource-icon food-icon">◆</span><span><small>FOOD</small><b id="food">80</b></span></div>
-        <div class="resource"><span class="resource-icon people-icon">♟</span><span><small>PEOPLE</small><b id="people">3 / 8</b></span></div>
-        <div class="resource"><span class="resource-icon army-icon">⚔</span><span><small>ARMY</small><b id="army">0</b></span></div>
-      </div>
-      <button id="help-button" class="icon-button" aria-label="How to play">?</button>
+      <div class="system-buttons"><button class="system-icon roblox-icon" title="Game home">◆</button><button class="system-icon menu-icon" title="Menu"><span></span><span></span><span></span></button><button class="system-icon chat-icon" title="Chat">▰</button></div>
+      <nav class="main-nav" aria-label="Main navigation"><button class="home-tab">◆</button><button data-tab="SHOP">SHOP<span class="red-dot"></span></button><button class="active" data-tab="PLAY">PLAY</button><button data-tab="INVENTORY">INVENTORY</button></nav>
+      <div class="wallet"><div class="currency blue-currency"><span>✦</span><b id="gems">1 207</b></div><div class="currency pink-currency"><span>♦</span><b id="crystals">1 640</b><button class="plus">+</button></div></div>
     </header>
-
-    <section class="game-layout">
-      <section class="map-column">
-        <div class="map-heading">
-          <div><span class="eyebrow">YOUR REALM</span><h1>Greenvale</h1></div>
-          <div class="day-chip"><span class="sun">☀</span><span id="day-label">Day 1</span></div>
+    <section class="lobby-body">
+      <aside class="player-stats"><h2>PLAYER STATS</h2><p>Unranked wins: <b id="wins">0</b></p><p>Ranked wins: 0</p><p>Ranked W/L: 0%</p><p>Playtime: <span id="playtime">0.0h</span></p><p>Played since Dec 19, 2026</p></aside>
+      <div class="main-content">
+        <nav class="subnav" aria-label="Play menu"><button class="chosen" data-subtab="LOBBY">LOBBY</button><button data-subtab="RANKS">RANKS</button><button data-subtab="LEADERBOARD">LEADERBOARD</button><button data-subtab="CUSTOM">CUSTOM</button><button data-subtab="SERVERS">SERVERS</button><button data-subtab="TUTORIAL">TUTORIAL<span class="red-dot"></span></button></nav>
+        <div class="lobby-scene">
+          <div class="scene-glow"></div><div class="distant-mountains"></div><div class="battle-art" aria-hidden="true"><div class="ground-haze"></div><div class="warrior warrior-left"><div class="bow"></div><div class="head"><i></i></div><div class="body"></div><div class="arm"></div><div class="legs"></div><div class="quiver">⋮</div></div><div class="warrior warrior-mid"><div class="hair"></div><div class="head"><i></i></div><div class="body red-body"><span>✦</span></div><div class="scarf"></div><div class="legs"></div></div><div class="warrior warrior-right"><div class="helmet"></div><div class="head green-head"><i></i></div><div class="body green-body"></div><div class="shield">✧</div><div class="legs"></div></div><div class="tank"><div class="tank-top"></div><div class="tank-barrel"></div><div class="tank-track"></div></div></div>
+          <div class="party-cards"><div class="player-card"><div class="avatar avatar-leader"><div class="avatar-hair"></div><div class="avatar-face"><i></i></div><div class="avatar-scarf"></div><div class="avatar-shirt">✦</div></div><div class="username">KINGDOM_KID</div><div class="card-crown">♛</div></div><button class="add-player" aria-label="Add a party member">+</button></div>
+          <div class="queue-controls"><div class="mode-label"><small>SELECTED MODE</small><b id="mode-name">KINGDOMS</b></div><div class="control-row"><button class="outline-button" id="change-mode">CHANGE</button><button class="queue-button" id="queue-button">QUEUE</button><button class="outline-button leave-button" id="leave-button" disabled>LEAVE</button></div></div>
+          <div class="scene-caption"><span>SEASON 04</span><span>BUILD YOUR KINGDOM. LEAD YOUR ARMY.</span></div>
         </div>
-        <div class="canvas-wrap">
-          <canvas id="world" width="960" height="600" aria-label="Kingdom map"></canvas>
-          <div class="map-hint" id="map-hint">Gather from trees and berries to get started</div>
-        </div>
-        <div class="map-footer">
-          <span><i class="legend-dot your-dot"></i>Your kingdom</span>
-          <span><i class="legend-dot enemy-dot"></i>Enemy camp</span>
-          <span id="objective">Build a home for your people</span>
-        </div>
-      </section>
-
-      <aside class="panel">
-        <div class="panel-title">
-          <div><span class="eyebrow">KINGDOM MENU</span><h2>Build &amp; lead</h2></div>
-          <span class="crown">♛</span>
-        </div>
-        <div class="notice" id="notice"><span class="notice-spark">✦</span><span>Welcome, leader! Gather supplies and build your first home.</span></div>
-        <section class="menu-section">
-          <div class="section-heading"><h3>Build</h3><span>Choose, then place on the map</span></div>
-          <button class="build-card" data-building="House">
-            <span class="building-icon house-icon">⌂</span>
-            <span class="build-copy"><b>House</b><small>Raises your population cap by 4</small></span>
-            <span class="cost"><i>♣ 35</i></span>
-          </button>
-          <button class="build-card" data-building="Farm">
-            <span class="building-icon farm-icon">♧</span>
-            <span class="build-copy"><b>Farm</b><small>Produces 10 food every 8 seconds</small></span>
-            <span class="cost"><i>♣ 45</i></span>
-          </button>
-          <button class="build-card" data-building="Barracks">
-            <span class="building-icon barracks-icon">⚑</span>
-            <span class="build-copy"><b>Barracks</b><small>Train soldiers for your army</small></span>
-            <span class="cost"><i>♣ 70</i><i>◆ 25</i></span>
-          </button>
-        </section>
-        <section class="menu-section action-section">
-          <div class="section-heading"><h3>Actions</h3><span>Grow your strength</span></div>
-          <button id="recruit-button" class="action-button">
-            <span class="action-icon">⚔</span>
-            <span><b>Recruit soldier</b><small>8 wood · 15 food · 1 person</small></span>
-            <span class="arrow">›</span>
-          </button>
-          <button id="attack-button" class="attack-button">
-            <span class="action-icon">➤</span>
-            <span><b>Attack enemy camp</b><small>2 soldiers per attack · 20 damage</small></span>
-            <span class="arrow">›</span>
-          </button>
-        </section>
-        <div class="tip">
-          <span>✧</span>
-          <p><b>Leader's tip</b><br>Houses make room for more people. Farms keep them fed and fuel your expansion.</p>
-        </div>
-        <div class="panel-bottom"><span class="online-dot"></span>Local realm <span class="save-label">Auto-saves this session</span></div>
-      </aside>
+      </div>
+      <aside class="quick-links"><button data-panel="MISSIONS"><span class="quick-icon mission-icon">!</span><b>MISSIONS</b></button><button data-panel="REWARDS"><span class="quick-icon reward-icon">▧</span><b>REWARDS</b></button><button data-panel="CODES"><span class="quick-icon code-icon">➤</span><b>CODES</b></button></aside>
+      <div class="chat-status"><span>[System]: Chat connection established.</span><div class="chat-input">Press ENTER to type...</div></div><div class="active-matches">50 ACTIVE MATCHES ◉</div>
     </section>
-    <footer class="footer">
-      <span>Little Kingdoms</span><span>A small world, yours to grow.</span>
-      <button id="reset-button">Start a new kingdom</button>
-    </footer>
   </main>
 
-  <div class="modal-backdrop hidden" id="help-modal">
-    <div class="modal">
-      <button class="modal-close" id="close-help" aria-label="Close">×</button>
-      <span class="eyebrow">HOW TO PLAY</span>
-      <h2>Grow a kingdom, one step at a time.</h2>
-      <ol>
-        <li><b>Gather supplies.</b> Click a tree for wood or a berry patch for food.</li>
-        <li><b>Build your village.</b> Choose a building, then click an open spot on the map.</li>
-        <li><b>Grow your people.</b> Houses raise your population cap. Keep food stocked and your population grows.</li>
-        <li><b>Raise an army.</b> Build a barracks, then recruit soldiers.</li>
-        <li><b>Take the camp.</b> Send attacks from near the enemy camp. Each attack uses 2 soldiers.</li>
-      </ol>
-      <button class="primary-button" id="got-it">Let's build</button>
-    </div>
-  </div>
+  <main id="battle" class="battle-screen hidden">
+    <header class="battle-top"><button id="back-lobby" class="back-button">← &nbsp; LOBBY</button><div class="battle-title"><span class="live-dot"></span> KINGDOMS · MATCH 01</div><div class="battle-clock" id="battle-clock">DAY 1 · 00:00</div></header>
+    <section class="battle-layout"><div class="map-wrap"><canvas id="battle-map" width="1000" height="640"></canvas><div class="map-instruction" id="map-instruction">Choose an action below, then click the map</div></div>
+      <aside class="battle-panel"><div class="battle-player"><div class="mini-avatar">♟</div><div><b>KINGDOM_KID</b><small>GREENVALE · LEVEL 1</small></div><span class="online-dot"></span></div><div class="resource-grid"><div><span>🪵</span><small>WOOD</small><b id="wood">120</b></div><div><span>🍎</span><small>FOOD</small><b id="food">80</b></div><div><span>♟</span><small>POPULATION</small><b id="people">3 / 8</b></div><div><span>⚔</span><small>SOLDIERS</small><b id="army">0</b></div></div>
+        <div class="battle-section"><div class="battle-section-title">BUILDINGS <small>PLACE ON THE MAP</small></div><button class="build-option" data-build="House"><span class="bicon house">⌂</span><span><b>House</b><small>Population cap +4</small></span><em>🪵 35</em></button><button class="build-option" data-build="Farm"><span class="bicon farm">♧</span><span><b>Farm</b><small>Produces food</small></span><em>🪵 45</em></button><button class="build-option" data-build="Barracks"><span class="bicon barracks">⚑</span><span><b>Barracks</b><small>Unlocks soldiers</small></span><em>🪵 70<br>🍎 25</em></button></div>
+        <div class="battle-section"><div class="battle-section-title">COMMANDS</div><button id="recruit" class="command-button"><span>⚔</span><b>Recruit soldier</b><small>🪵 8 · 🍎 15</small></button><button id="attack" class="command-button attack-command"><span>➤</span><b>Attack enemy camp</b><small>2 soldiers · 20 damage</small></button></div><div class="toast" id="toast">Welcome to Greenvale. Gather supplies to begin.</div><div class="enemy-status"><div><span>ENEMY CAMP</span><b id="camp-hp">100 / 100</b></div><div class="health-track"><i id="health-bar"></i></div></div></aside></section>
+  </main>
+  <div id="dialog" class="dialog-backdrop hidden"><section class="dialog"><button class="dialog-x" id="dialog-close">×</button><small class="dialog-kicker">MINI EMPIRES</small><h2 id="dialog-title">Choose a mode</h2><div id="dialog-content"></div><button id="dialog-ok" class="dialog-ok">GOT IT</button></section></div>
   <script src="game.js"></script>
 </body>
 </html>
