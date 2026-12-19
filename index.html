@@ -1,1 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251e">
+  <title>Little Kingdoms</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Kingdoms home">
+        <span class="brand-mark">♜</span>
+        <span>Little Kingdoms<small>A tiny kingdom-building game</small></span>
+      </a>
+      <div class="resources" aria-label="Kingdom resources">
+        <div class="resource"><span class="resource-icon wood-icon">♣</span><span><small>WOOD</small><b id="wood">120</b></span></div>
+        <div class="resource"><span class="resource-icon food-icon">◆</span><span><small>FOOD</small><b id="food">80</b></span></div>
+        <div class="resource"><span class="resource-icon people-icon">♟</span><span><small>PEOPLE</small><b id="people">3 / 8</b></span></div>
+        <div class="resource"><span class="resource-icon army-icon">⚔</span><span><small>ARMY</small><b id="army">0</b></span></div>
+      </div>
+      <button id="help-button" class="icon-button" aria-label="How to play">?</button>
+    </header>
 
+    <section class="game-layout">
+      <section class="map-column">
+        <div class="map-heading">
+          <div><span class="eyebrow">YOUR REALM</span><h1>Greenvale</h1></div>
+          <div class="day-chip"><span class="sun">☀</span><span id="day-label">Day 1</span></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="world" width="960" height="600" aria-label="Kingdom map"></canvas>
+          <div class="map-hint" id="map-hint">Gather from trees and berries to get started</div>
+        </div>
+        <div class="map-footer">
+          <span><i class="legend-dot your-dot"></i>Your kingdom</span>
+          <span><i class="legend-dot enemy-dot"></i>Enemy camp</span>
+          <span id="objective">Build a home for your people</span>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="panel-title">
+          <div><span class="eyebrow">KINGDOM MENU</span><h2>Build &amp; lead</h2></div>
+          <span class="crown">♛</span>
+        </div>
+        <div class="notice" id="notice"><span class="notice-spark">✦</span><span>Welcome, leader! Gather supplies and build your first home.</span></div>
+        <section class="menu-section">
+          <div class="section-heading"><h3>Build</h3><span>Choose, then place on the map</span></div>
+          <button class="build-card" data-building="House">
+            <span class="building-icon house-icon">⌂</span>
+            <span class="build-copy"><b>House</b><small>Raises your population cap by 4</small></span>
+            <span class="cost"><i>♣ 35</i></span>
+          </button>
+          <button class="build-card" data-building="Farm">
+            <span class="building-icon farm-icon">♧</span>
+            <span class="build-copy"><b>Farm</b><small>Produces 10 food every 8 seconds</small></span>
+            <span class="cost"><i>♣ 45</i></span>
+          </button>
+          <button class="build-card" data-building="Barracks">
+            <span class="building-icon barracks-icon">⚑</span>
+            <span class="build-copy"><b>Barracks</b><small>Train soldiers for your army</small></span>
+            <span class="cost"><i>♣ 70</i><i>◆ 25</i></span>
+          </button>
+        </section>
+        <section class="menu-section action-section">
+          <div class="section-heading"><h3>Actions</h3><span>Grow your strength</span></div>
+          <button id="recruit-button" class="action-button">
+            <span class="action-icon">⚔</span>
+            <span><b>Recruit soldier</b><small>8 wood · 15 food · 1 person</small></span>
+            <span class="arrow">›</span>
+          </button>
+          <button id="attack-button" class="attack-button">
+            <span class="action-icon">➤</span>
+            <span><b>Attack enemy camp</b><small>2 soldiers per attack · 20 damage</small></span>
+            <span class="arrow">›</span>
+          </button>
+        </section>
+        <div class="tip">
+          <span>✧</span>
+          <p><b>Leader's tip</b><br>Houses make room for more people. Farms keep them fed and fuel your expansion.</p>
+        </div>
+        <div class="panel-bottom"><span class="online-dot"></span>Local realm <span class="save-label">Auto-saves this session</span></div>
+      </aside>
+    </section>
+    <footer class="footer">
+      <span>Little Kingdoms</span><span>A small world, yours to grow.</span>
+      <button id="reset-button">Start a new kingdom</button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="help-modal">
+    <div class="modal">
+      <button class="modal-close" id="close-help" aria-label="Close">×</button>
+      <span class="eyebrow">HOW TO PLAY</span>
+      <h2>Grow a kingdom, one step at a time.</h2>
+      <ol>
+        <li><b>Gather supplies.</b> Click a tree for wood or a berry patch for food.</li>
+        <li><b>Build your village.</b> Choose a building, then click an open spot on the map.</li>
+        <li><b>Grow your people.</b> Houses raise your population cap. Keep food stocked and your population grows.</li>
+        <li><b>Raise an army.</b> Build a barracks, then recruit soldiers.</li>
+        <li><b>Take the camp.</b> Send attacks from near the enemy camp. Each attack uses 2 soldiers.</li>
+      </ol>
+      <button class="primary-button" id="got-it">Let's build</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
